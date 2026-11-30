@@ -1,5 +1,5 @@
 ---
-title: "Other Interests"
+title: "Travel"
 toc: true
 ---
 

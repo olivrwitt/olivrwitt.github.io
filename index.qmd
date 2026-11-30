@@ -7,16 +7,17 @@ about:
     image-shape: round
     image-width: 17em
     links: 
-      - icon: LinkedIn
-        text: LinkedIn 
+      - text: LinkedIn {{< fa brands linkedin title="LinkedIn logo" >}} 
         href: https://linkedin.com/in/oliverhwitt
         target: _blank 
       - text: GitHub {{< fa brands github title="The GitHub octocat logo" >}}
         href: https://github.com/olivrwitt 
         target: _blank 
-      - icon: Email
-        text: Email
+      - text: Email {{< fa envelope title="Email icon" >}}
         href: mailto:olivrwitt@gmail.com
+      - text: iNaturalist {{< fa leaf title="Leaf icon" >}}
+        href: https://www.inaturalist.org/people/631974
+        target: _blank
 ---
 Data scientist, ecologist, athlete, and photographer 
  
