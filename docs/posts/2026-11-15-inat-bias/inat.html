@@ -6,9 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Final project for a masters course. In progress">
+<meta name="author" content="Oliver Witt">
+<meta name="dcterms.date" content="2026-11-15">
+<meta name="description" content="Exploring causes, impacts, and solutions for citizen science data bias">
 
-<title>Using community science data to investigate the impact of the closure of San Francisco’s Great Highway on local wildlife – Oliver Witt</title>
+<title>Addressing Sampling Bias in Citizen Science Data – Oliver Witt</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -30,23 +32,23 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-58b95fd6bb905a0141987e8a9bd14cb0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-58b95fd6bb905a0141987e8a9bd14cb0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,11 +83,11 @@ ul.task-list li input[type="checkbox"] {
 <body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Oliver Witt</span>
     </a>
   </div>
@@ -96,15 +98,15 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
+    <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About Me</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../files/Resume_Oliver_Witt.pdf" target="_blank"> 
+    <a class="nav-link" href="../../files/Resume_Oliver_Witt.pdf" target="_blank"> 
 <span class="menu-text">Resume</span></a>
   </li>  
 </ul>
@@ -115,7 +117,52 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">Addressing Sampling Bias in Citizen Science Data</h1>
+                  <div>
+        <div class="description">
+          Exploring causes, impacts, and solutions for citizen science data bias
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">MEDS</div>
+                <div class="quarto-category">Ethics</div>
+                <div class="quarto-category">Citizen Science</div>
+              </div>
+                  </div>
+  </div>
+    
+  <div class="quarto-title-meta-author column-page-left">
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-heading">Affiliation</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author"><a href="olivrwitt.github.io">Oliver Witt</a> </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              Master of Environmental Data Science @ UCSB Bren School
+            </p>
+        </div>
+    </div>
+
+  <div class="quarto-title-meta column-page-left">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">November 15, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -123,57 +170,66 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#question" id="toc-question" class="nav-link active" data-scroll-target="#question">Question</a></li>
-  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#citations" id="toc-citations" class="nav-link" data-scroll-target="#citations">Citations</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#why-does-this-matter" id="toc-why-does-this-matter" class="nav-link" data-scroll-target="#why-does-this-matter">Why does this matter?</a></li>
+  <li><a href="#observer-bias" id="toc-observer-bias" class="nav-link" data-scroll-target="#observer-bias">Observer bias</a></li>
+  <li><a href="#sampling-bias" id="toc-sampling-bias" class="nav-link" data-scroll-target="#sampling-bias">Sampling bias</a></li>
+  <li><a href="#taxonomic-sampling-bias" id="toc-taxonomic-sampling-bias" class="nav-link" data-scroll-target="#taxonomic-sampling-bias">Taxonomic sampling bias</a></li>
+  <li><a href="#solutions" id="toc-solutions" class="nav-link" data-scroll-target="#solutions">Solutions</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources:</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Using community science data to investigate the impact of the closure of San Francisco’s Great Highway on local wildlife</h1>
-</div>
-
-<div>
-  <div class="description">
-    Final project for a masters course. In progress
-  </div>
-</div>
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
 
-<div class="quarto-title-meta column-page-left">
-
-    
-  
-    
-  </div>
-  
 
 
-</header>
 
-
-<section id="question" class="level3">
-<h3 class="anchored" data-anchor-id="question">Question</h3>
-<p>Has the 2022 closure of San Francisco’s Great Highway and subsequent conversion into a park (Sunset Dunes) increased the amount of wildlife frequenting the park and surrounding neighborhood? This will be quantified using iNaturalist data, specifically using observations of several key native species (Red-Tailed Hawk, Snowy Plover, Common Racoon, Anna’s Hummingbird, Yellow-faced Bumble Bee, White-Crowned Sparrow).</p>
+<section id="background" class="level1">
+<h1>Background</h1>
+<p>With unprecedented levels of biodiversity loss occurring worldwide, the need for tools to effectively map and monitor current species distributions as well as shifts in species distributions driven by environmental change. A promising tool for this task is citizen science biodiversity data platforms such as iNaturalist and eBird. These platforms allow users to submit observations of their local flora and fauna, creating a wealth of global and historical biodiversity data. While the use of such tools is promising (over 7,000 papers to date have cited iNaturalist data), several inherent data issues must be addressed. Specifically, citizen science data comes with inherent spatial, temporal, and observer biases that must be corrected for before the data can be used.</p>
 </section>
-<section id="background" class="level3">
-<h3 class="anchored" data-anchor-id="background">Background</h3>
-<p>The Great Highway was a 3.8-mile section of coastal roadway in San Francisco. It was closed to traffic during the 2020 Covid-19 pandemic due to low traffic and costly maintenance. It became popular during that time as a site for walking, running, and cycling. Due to this popularity as a recreation site, the roadway was closed again in December 2022 and eventually converted into a park called Sunset Dunes (<a href="https://www.sfmta.com/projects/great-highway-pilot-project">SFMTA</a>). This decision has been extremely divisive, with multiple government officials being recalled over their role in the debate. The question of keeping the road closed has been placed on the ballot to be decided by city voters three times since 2022, with the most recent time being the current election (<a href="https://sfstandard.com/2026/10/22/great-highway-prop-g-sunset-dunes-forever-war/">SF Standard</a>). The arguments in favor of the park have so far focused on its value as a recreation site. I believe that uncovering the impact on the ecology and biodiversity of San Francisco’s Sunset neighborhood can lend an important new angle to the argument for keeping the park. A 2024 report by the San Francisco Estuary Institute argued that long-term closure of the roadway would likely have a large positive impact on San Francisco’s urban ecology, thanks to the Great Highway’s location as a linkage between two larger parks (<a href="https://www.kqed.org/news/12009607/turning-sfs-great-highway-park-major-ecological-benefits-report-says">KQED</a>). Using iNaturalist data from before and after the road closure, I hope to demonstrate the positive results put forward by this report.</p>
+<section id="why-does-this-matter" class="level1">
+<h1>Why does this matter?</h1>
+<p>Citizen science platforms like iNaturalist and eBird are becoming increasingly prevalent and useful in assessing species ranges and distributions, documenting new species, and quantifying biodiversity shifts and effects of environmental change. The most popular of these platforms, iNaturalist, contained over 260 million unique observations from over 3 million global users as of 2026. While such platforms are enormously useful for biodiversity data, this data does come with several inherent issues.</p>
 </section>
-<section id="data" class="level3">
-<h3 class="anchored" data-anchor-id="data">Data</h3>
-<p>The data for this project consists of iNaturalist observations, which are citizen science observations of wildlife generated by users of the iNaturalist app. One row in this data consists of one observation, and includes the datetime of observation, coordinates in latitude/longitude form, scientific name, common name, a description generated by the user, and whether or not the observed species was wild or domestic/cultivated (useful so that we can ensure the data is filtered to only wild native species). The response variable that I am most interested in is the number or frequency of observations, and how that varies over three time periods/states: highway (prior to April 2020, and then August 2021 to December 2022), initial closure (April 2020 to August 2021, when there were no cars on the road, but the park improvements such as native plant planters were not yet in place), and semi-permanent (December 2022 to present).</p>
+<section id="observer-bias" class="level1">
+<h1>Observer bias</h1>
+<p>Firstly, these platforms rely on the observer to identify the species in their observation. As most users are not taxonomic experts, this process comes with the potential of misidentification and unavoidably creates a source of data bias. Konno et al.&nbsp;identify this type of data bias as “data entry bias”, occurring when data is entered incorrectly – in this case, when incorrect species identifications are uploaded to iNaturalist or similar platforms. Such data entry bias may occur due to simple error, due to confirmation bias arising from users hoping to see a certain species, or even intentional mis-entry. Importantly, data is never truly “raw” and therefore we must take into account the purposes of data collection and the motives and background of the data collectors. Citizen science data by nature comes from an enormous amount of collectors (iNaturalist for example has 3.3 million users), there is no way to know this. In this way, the way that citizen science data is collected places limits on the inferences we can obtain from it.</p>
+<p>iNaturalist does have several mechanisms to reduce observer bias, however, this source of bias must still be accounted for in any research utilizing iNaturalist or other citizen science data. Studies that us iNaturalist typically only use “research grade” observations, which require the consensus of several users. Additionally, iNaturalist has recently integrated AI image recognition tools into the platform with the aim of aiding identification. Still, these guardrails are not perfect, and incorrect identifications can still create a significant source of data bias with the potential to confound the results of studies that use iNaturalist data.</p>
 </section>
-<section id="citations" class="level3">
-<h3 class="anchored" data-anchor-id="citations">Citations</h3>
-<p>Cover image from <a href="https://www.thesfmarathon.com/blog/2025/08/29/sunset-dunes-san-franciscos-newest-park-sfm-ambassador-scott-benbows-city-guide/">The SF Marathon blog</a>.</p>
-<p>Data accessed from <a href="https://www.inaturalist.org/observations">iNaturalist</a>.</p>
-<p>Background information from <a href="https://www.sfmta.com/projects/great-highway-pilot-project">SFMTA</a>, <a href="https://sfstandard.com/2026/10/22/great-highway-prop-g-sunset-dunes-forever-war/">SF Standard</a>, and <a href="https://www.kqed.org/news/12009607/turning-sfs-great-highway-park-major-ecological-benefits-report-says">KQED</a>.</p>
+<section id="sampling-bias" class="level1">
+<h1>Sampling bias</h1>
+<p>In addition to this observer bias, citizen science data from iNaturalist and similar platforms carries inherent spatial sampling bias. This data relies on opportunistic observations rather than structured surveys, and therefore observations tend to cluster in areas with a high prevalence of users of the platform. This means that observations cluster around roads, population centers, and popular parks rather than representing true species distributions. According to the framework set out by Konno in <em>potential types of bias when estimating causal effects in environmental research and how to interpret them</em>, this type of bias can be classified as “availability bias”. Species that can be seen in the places regularly frequented by iNaturalist users are more “available” to be observed, and therefore will be overrepresented in the data. This spatial sampling bias is also paired with temporal sampling bias. Citizen science platforms such as iNaturalist have become increasingly popular in recent years, meaning that the temporal distribution of observations is skewed towards the last few years. This temporal bias can create issues when citizen science data is used to quantify biodiversity shifts over time.</p>
+</section>
+<section id="taxonomic-sampling-bias" class="level1">
+<h1>Taxonomic sampling bias</h1>
+<p>Finally, citizen science biodiversity data also carries a high degree of taxonomic data bias. Users are far more likely to report more charismatic, “interesting”, or “exotic” species; leaving many taxa underreported. For example, the kingdom <em>Animalia</em> (mammals, reptiles, birds, etc.) is far overrepresented compared to insects, plants, and fungi; especially when true relative abundances are taken into account. Diaz-Calafat et al also found that certain insect orders are overrepresented compared to others.</p>
+</section>
+<section id="solutions" class="level1">
+<h1>Solutions</h1>
+<p>Despite the inherent issues with citizen science data, iNaturalist and similar citizen science platforms can still be powerful tools for biodiversity research. The question then becomes how best to mitigate or remove these biases from the data. Researchers have proposed several solutions, including spatial under-sampling and modeling the intensity of individual observation. Backstrom et al.&nbsp;describe utilizing increasingly complex statistical models that account not only for these sources of bias, but also for the interactions between them. Specifically, explicitly including an interaction term between temporal and spatial bias in the model allowed them to account for the majority of the impact of temporal and spatial sampling bias on their example citizen science dataset. Bird et al.&nbsp;suggest collecting data that will allow characterization of sampling bias. This includes re-sampling certain parts of the study area and assessing the degree to which those results differ. They also suggest that advanced machine learning tools can run complex statistical models that account for as much potential bias as possible. However, they maintain that the best way to mitigate bias in citizen science data is careful experiment design as well as choosing the correct statistical model.</p>
+</section>
+<section id="conclusions" class="level1">
+<h1>Conclusions</h1>
+<p>In summary, citizen science data is an important and powerful tool for biodiversity and conservation research, despite the inherent biases that it carries. Data entry bias, taxonomic bias, and both temporal and spatial sampling bias are known to be prevalent in citizen science datasets. However, the effects of these biases can be effectively mitigated by proper survey design, selective re-sampling, and most importantly, advanced statistical modeling that accounts not only for bias, but also for the interactions between types of bias.</p>
+</section>
+<section id="sources" class="level1">
+<h1>Sources:</h1>
+<p>Mason, Brittany M, Thomas Mesaglio, Jackson Barratt Heitmann, Mark Chandler, Shawan Chowdhury, Simon B Gorta, Florencia Grattarola, et al.&nbsp;“INaturalist Accelerates Biodiversity Research.” BioScience 75, no. 11 (July 28, 2025): 953–65. https://doi.org/10.1093/biosci/biaf104.</p>
+<p>“INaturalist.” iNaturalist, 2008. https://www.inaturalist.org/.</p>
+<p>eBird, 2026. https://ebird.org/home.</p>
+<p>Konno, Ko, James Gibbons, Ruth Lewis, and Andrew S Pullin. “Potential Types of Bias When Estimating Causal Effects in Environmental Research and How to Interpret Them.” Environmental Evidence 13, no. 1 (February 7, 2024). https://doi.org/10.1186/s13750-024-00324-7.</p>
+<p>Barrowman, Nick. “Why Data Is Never Raw.” The New Atlantis no. 56, 2018.</p>
+<p>“Seek by iNaturalist · iNaturalist.” iNaturalist.org, June 2023. https://www.inaturalist.org/pages/seek_app.</p>
+<p>Backstrom, Louis J., Corey T. Callaghan, Hannah Worthington, Richard A. Fuller, and Alison Johnston. “Estimating Sampling Biases in Citizen Science Datasets.” Ibis 167, no. 1 (June 28, 2024): 73–87. https://doi.org/10.1111/ibi.13343.</p>
+<p>Díaz-Calafat, Joan, Sebastià Jaume-Ramis, Karen Soacha, Ana Álvarez, and Jaume Piera. “Revealing Biases in Insect Observations: A Comparative Analysis between Academic and Citizen Science Data.” PLOS ONE 19, no. 7 (July 18, 2024). https://doi.org/10.1371/journal.pone.0305757.</p>
+<p>Robinson, Orin J., Viviana Ruiz‐Gutierrez, and Daniel Fink. “Correcting for Bias in Distribution Modelling for Rare Species Using Citizen Science Data.” Diversity and Distributions 24, no. 4 (December 27, 2017): 460–72. https://doi.org/10.1111/ddi.12698.</p>
+<p>Geldmann, Jonas, Jacob Heilmann‐Clausen, Thomas E. Holm, Irina Levinsky, Bo Markussen, Kent Olsen, Carsten Rahbek, and Anders P. Tøttrup. “What Determines Spatial Bias in Citizen Science? Exploring Four Recording Schemes with Different Proficiency Requirements.” Diversity and Distributions 22, no. 11 (August 21, 2016): 1139–49. https://doi.org/10.1111/ddi.12477.</p>
+<p>Bird, Tomas J., Amanda E. Bates, Jonathan S. Lefcheck, Nicole A. Hill, Russell J. Thomson, Graham J. Edgar, Rick D. Stuart-Smith, et al.&nbsp;“Statistical Solutions for Error and Bias in Global Citizen Science Datasets.” Biological Conservation 173 (May 2014): 144–54. https://doi.org/10.1016/j.biocon.2013.07.037.</p>
 
 
 </section>
