@@ -1,0 +1,16 @@
+---
+title: "A boon for wildlife?  Using citizen science data to assess the ecological impacts of the creation of one of San Francisco's newest parks, Sunset Dunes"
+author: 
+    - name: Oliver Witt
+      url: olivrwitt.github.io
+      affiliation: Master of Environmental Data Science @ UCSB Bren School
+date: 12-02-2026
+categories: [MEDS, R, Citizen Science]
+image: posts/media/greathighway.jpg
+draft: false
+toc: true
+code-fold: TRUE
+execute: 
+  warning: false
+  message: false
+---

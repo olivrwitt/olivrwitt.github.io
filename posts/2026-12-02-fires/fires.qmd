@@ -1,0 +1,22 @@
+---
+title: "Eaton and Palisades Fires Analysis"
+description: ""
+author: 
+    - name: Oliver Witt
+      url: olivrwitt.github.io
+      affiliation: Master of Environmental Data Science @ UCSB Bren School
+date: 12-02-2026
+categories: [MEDS, Python, Geospatial]
+draft: false
+toc: true
+code-fold: TRUE
+execute: 
+  warning: false
+  message: false
+---
+
+# Background
+
+# Conclusions
+
+# References
