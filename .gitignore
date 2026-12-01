@@ -1,2 +1,5 @@
 /.quarto/
 **/*.quarto_ipynb
+ 
+/posts/data
+posts/data
