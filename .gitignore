@@ -1,5 +1,6 @@
 /.quarto/
 **/*.quarto_ipynb
 
-posts/2026-12-02-marine-aquaculture/data
-posts/2026-11-30-sunset-dunes/data
+posts/2026-12-02-marine-aquaculture/data/
+posts/2026-11-30-sunset-dunes/data/
+posts/2026-12-02-fires/data/

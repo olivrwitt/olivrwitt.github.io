@@ -6,7 +6,7 @@ author:
       url: olivrwitt.github.io
       affiliation: Master of Environmental Data Science @ UCSB Bren School
 date: 11-15-2026
-categories: [MEDS, Ethics, Citizen Science]
+categories: [MEDS, Ethics/Bias, Citizen Science]
 draft: false
 image: ../media/inat-logo.jpeg
 toc: true
