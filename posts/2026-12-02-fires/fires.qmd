@@ -44,11 +44,11 @@ import geopandas as gpd
 import xarray as xr
 
 # data
-fp = os.path.join("posts", "2026-12-02-fires", "data", "Eaton_Perimeter_20250121", "Eaton_Perimeter_20250121.shp")
+fp = os.path.join("data", "Eaton_Perimeter_20250121", "Eaton_Perimeter_20250121.shp")
 eaton = gpd.read_file(fp)
-fp = os.path.join("posts", "2026-12-02-fires", "data", "Palisades_Perimieter_20250121", "Palisades_Perimieter_20250121.shp")
+fp = os.path.join("data", "Palisades_Perimieter_20250121", "Palisades_Perimieter_20250121.shp")
 palisades = gpd.read_file(fp)
-landsat = xr.open_dataset("posts/2026-12-02-fires/data/landsat8-2025-02-23-palisades-eaton.nc")
+landsat = xr.open_dataset("data/landsat8-2025-02-23-palisades-eaton.nc")
 
 # restore geo info to landsat
 landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)
