@@ -6,7 +6,7 @@ author:
       affiliation: Master of Environmental Data Science @ UCSB Bren School
 date: 12-02-2026
 categories: [MEDS, R, Citizen Science]
-image: posts/media/greathighway.jpg
+image: ../media/greathighway.jpg
 draft: false
 toc: true
 code-fold: TRUE

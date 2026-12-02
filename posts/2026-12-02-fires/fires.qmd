@@ -7,6 +7,7 @@ author:
       affiliation: Master of Environmental Data Science @ UCSB Bren School
 date: 12-02-2026
 categories: [MEDS, Python, Geospatial]
+image: ../media/palisades.webp
 draft: false
 toc: true
 code-fold: TRUE
@@ -133,3 +134,6 @@ https://www.fire.ca.gov/incidents/2025/1/7/palisades-fire
 https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about. 
 
 https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2. 
+
+
+Cover image source: https://www.scientificamerican.com/article/destructive-los-angeles-fires-explained-in-photos/
