@@ -140,8 +140,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">About Me</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../photography.html"> 
-<span class="menu-text">Photography</span></a>
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../posts.html"> 
@@ -176,7 +176,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="quarto-title-meta-heading">Affiliation</div>
     
       <div class="quarto-title-meta-contents">
-      <p class="author"><a href="olivrwitt.github.io">Oliver Witt</a> </p>
+      <p class="author">Oliver Witt </p>
     </div>
     <div class="quarto-title-meta-contents">
           <p class="affiliation">
@@ -207,7 +207,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#background---satellite-imagery" id="toc-background---satellite-imagery" class="nav-link active" data-scroll-target="#background---satellite-imagery">Background - Satellite Imagery</a></li>
+  <li><a href="#github-repository-for-this-project" id="toc-github-repository-for-this-project" class="nav-link active" data-scroll-target="#github-repository-for-this-project">Github repository for this project</a></li>
+  <li><a href="#background---satellite-imagery" id="toc-background---satellite-imagery" class="nav-link" data-scroll-target="#background---satellite-imagery">Background - Satellite Imagery</a></li>
   <li><a href="#background---the-fires" id="toc-background---the-fires" class="nav-link" data-scroll-target="#background---the-fires">Background - the Fires</a></li>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
   <li><a href="#workflow-overview" id="toc-workflow-overview" class="nav-link" data-scroll-target="#workflow-overview">Workflow Overview</a></li>
@@ -231,6 +232,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<section id="github-repository-for-this-project" class="level3">
+<h3 class="anchored" data-anchor-id="github-repository-for-this-project"><a href="https://github.com/olivrwitt/olivrwitt.github.io/tree/main/posts/2026-12-02-fires">Github repository for this project</a></h3>
+</section>
 <section id="background---satellite-imagery" class="level1">
 <h1>Background - Satellite Imagery</h1>
 <p>Satellite imagery is an increasingly important tool for environmental monitoring and analysis. As satellites become more powerful and numerous, the data that they produce can be enormously valuable for a variety of environmental problems and questions.</p>
@@ -262,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-all-necessary-libraries" class="level2">
 <h2 class="anchored" data-anchor-id="load-all-necessary-libraries">Load all necessary libraries</h2>
 <p>We need <code>numpy</code> and <code>pandas</code> for data wrangling and analysis, <code>geopandas</code> to work with spatial data, <code>xarray</code> for the landsat satellite raster data, and <code>matplot.pyplot</code> for plotting.</p>
-<div id="96264544" class="cell" data-execution_count="1">
+<div id="014c1140" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
@@ -280,7 +284,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="load-the-data">Load the data</h2>
 <p>Using <code>geopandas</code> (<code>gpd</code>) for the fire perimeter shapefiles, and <code>xarray</code> (<code>xr</code>) for the satellite raster data</p>
-<div id="79b86cfa" class="cell" data-execution_count="2">
+<div id="5795a37f" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># data</span></span>
@@ -295,7 +299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-cleaning-and-wrangling" class="level2">
 <h2 class="anchored" data-anchor-id="data-cleaning-and-wrangling">Data cleaning and wrangling</h2>
 <p>First, we need to restore geographic information to the landsat/satellite data so that we can correctly plot the fire perimeters on top of it. To do this, we use <code>landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)</code>, since the spatial information is stored in the <code>spatial_ref.crs_wkt</code> attribute of <code>landsat</code>.</p>
-<div id="69254bc3" class="cell" data-execution_count="3">
+<div id="616b712c" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># restore geo info to landsat</span></span>
@@ -303,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 </div>
 <p>Next we need to remove NA values before we are able to plot.</p>
-<div id="2676ed94" class="cell" data-execution_count="4">
+<div id="3ca14224" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> landsat.fillna(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -313,7 +317,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="true-color-image">True color image</h2>
 <p>Plot true color image (red = red, green = green, blue = blue)using <code>plot.imshow</code>. We use <code>robust=TRUE</code> so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max. Otherwise, the image would appear completely washed out. We also use <code>matplotlib_map_utils</code> to add a compass and scalebar to the map.</p>
-<div id="7d45e553" class="cell" data-execution_count="5">
+<div id="3dc72c83" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
@@ -336,10 +340,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>            ha<span class="op">=</span><span class="st">'right'</span>, va<span class="op">=</span><span class="st">'top'</span>, fontsize<span class="op">=</span><span class="dv">6</span>, color<span class="op">=</span><span class="st">'black'</span>)</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>scale_bar(ax, location<span class="op">=</span><span class="st">"lower left"</span>, style<span class="op">=</span><span class="st">"boxes"</span>,</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>          bar<span class="op">=</span>{<span class="st">"projection"</span>: landsat.rio.crs, <span class="st">"unit"</span>: <span class="st">"mi"</span>, <span class="st">"max"</span>: <span class="dv">5</span>, <span class="st">"height"</span>: <span class="fl">0.5</span>, },</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>          bar<span class="op">=</span>{<span class="st">"projection"</span>: landsat.rio.crs, <span class="st">"unit"</span>: <span class="st">"mi"</span>, <span class="st">"max"</span>: <span class="dv">5</span>, <span class="st">"height"</span>: <span class="dv">1</span>, },</span>
 <span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>{<span class="st">"fontsize"</span>: <span class="dv">6</span>},</span>
 <span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span>{<span class="st">"fontsize"</span>: <span class="dv">6</span>}, )</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>north_arrow(ax, location<span class="op">=</span><span class="st">"upper right"</span>, scale<span class="op">=</span><span class="fl">0.5</span>,</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>north_arrow(ax, location<span class="op">=</span><span class="st">"upper right"</span>, size<span class="op">=</span><span class="fl">0.5</span>,</span>
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>            rotation<span class="op">=</span>{<span class="st">"crs"</span>: landsat.rio.crs, <span class="st">"reference"</span>: <span class="st">"center"</span>})</span>
 <span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"test_map.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
@@ -358,7 +362,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="false-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="false-color-image">False color image</h2>
 <p>Plot false color image using a falsecolor dataarray created from the initial satellite data (SWIR = red, NIR = green, red = blue). We then plot the fire perimeter outlines on top of this image, making sure to also include a title and data legend, as well as a compass for ease of interpretation.</p>
-<div id="7983f499" class="cell" data-execution_count="6">
+<div id="90a4bb4b" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>eaton <span class="op">=</span> eaton.to_crs(<span class="st">"EPSG:32611"</span>)</span>
@@ -415,7 +419,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> ax, </span>
 <span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    location<span class="op">=</span><span class="st">"lower left"</span>,</span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>    style<span class="op">=</span><span class="st">"boxes"</span>, </span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    bar<span class="op">=</span>{<span class="st">"projection"</span>: landsat.rio.crs, <span class="st">"unit"</span>: <span class="st">"mi"</span>, <span class="st">"max"</span>: <span class="dv">5</span>, <span class="st">"height"</span>: <span class="fl">0.5</span>, },</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    bar<span class="op">=</span>{<span class="st">"projection"</span>: landsat.rio.crs, <span class="st">"unit"</span>: <span class="st">"mi"</span>, <span class="st">"max"</span>: <span class="dv">5</span>, <span class="st">"height"</span>: <span class="dv">1</span>, },</span>
 <span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>{<span class="st">"fontsize"</span>: <span class="dv">6</span>},</span>
 <span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span>{<span class="st">"fontsize"</span>: <span class="dv">6</span>}, </span>
 <span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -423,7 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>north_arrow(</span>
 <span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>    ax, </span>
 <span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>    location<span class="op">=</span><span class="st">"upper right"</span>, </span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>    scale<span class="op">=</span><span class="fl">0.5</span>,</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>    size<span class="op">=</span><span class="fl">0.5</span>,</span>
 <span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>    rotation<span class="op">=</span>{<span class="st">"crs"</span>: landsat.rio.crs, <span class="st">"reference"</span>: <span class="st">"center"</span>}</span>
 <span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a></span>

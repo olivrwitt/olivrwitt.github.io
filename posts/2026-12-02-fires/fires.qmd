@@ -3,7 +3,6 @@ title: "Eaton and Palisades Fires Analysis"
 description: ""
 author: 
     - name: Oliver Witt
-      url: olivrwitt.github.io
       affiliation: Master of Environmental Data Science @ UCSB Bren School
 date: 12-02-2026
 categories: [MEDS, Python, Geospatial]
@@ -15,6 +14,7 @@ execute:
   warning: false
   message: false
 ---
+### [Github repository for this project](https://github.com/olivrwitt/olivrwitt.github.io/tree/main/posts/2026-12-02-fires)
 
 # Background - Satellite Imagery
 Satellite imagery is an increasingly important tool for environmental monitoring and analysis.  As satellites become more powerful and numerous, the data that they produce can be enormously valuable for a variety of environmental problems and questions.
@@ -102,10 +102,10 @@ ax.annotate("Data Source: Satellite imagery from Landsat/Microsoft Planetary Com
             ha='right', va='top', fontsize=6, color='black')
 
 scale_bar(ax, location="lower left", style="boxes",
-          bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 0.5, },
+          bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 1, },
     labels={"fontsize": 6},
     text={"fontsize": 6}, )
-north_arrow(ax, location="upper right", scale=0.5,
+north_arrow(ax, location="upper right", size=0.5,
             rotation={"crs": landsat.rio.crs, "reference": "center"})
 
 fig.savefig("test_map.png", dpi=150, bbox_inches="tight")
@@ -171,7 +171,7 @@ scale_bar(
     ax = ax, 
     location="lower left",
     style="boxes", 
-    bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 0.5, },
+    bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 1, },
     labels={"fontsize": 6},
     text={"fontsize": 6}, 
 )
@@ -179,7 +179,7 @@ scale_bar(
 north_arrow(
     ax, 
     location="upper right", 
-    scale=0.5,
+    size=0.5,
     rotation={"crs": landsat.rio.crs, "reference": "center"}
 )
 

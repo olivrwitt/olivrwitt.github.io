@@ -5,8 +5,8 @@ author:
     - name: Oliver Witt
       url: olivrwitt.github.io
       affiliation: Master of Environmental Data Science @ UCSB Bren School
-date: 12-02-2026
-categories: [MEDS, R, Marine, Geospatial]
+date: 12-01-2026
+categories: [MEDS, R, Geospatial]
 image: ../media/Oysters-iStock-653783296.jpg
 draft: false
 toc: true

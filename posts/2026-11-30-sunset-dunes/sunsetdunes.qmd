@@ -4,7 +4,7 @@ author:
     - name: Oliver Witt
       url: olivrwitt.github.io
       affiliation: Master of Environmental Data Science @ UCSB Bren School
-date: 12-02-2026
+date: 12-11-2026
 categories: [MEDS, R, Citizen Science]
 image: ../media/greathighway.jpg
 draft: false
