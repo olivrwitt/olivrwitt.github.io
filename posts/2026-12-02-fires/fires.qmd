@@ -105,17 +105,15 @@ ax.annotate("Data Source: Satellite imagery from Landsat/Microsoft Planetary Com
 # Add scalebar
 scale_bar(
     ax,
-    location="upper left",
+    location="lower left",
     style="boxes",
     bar={
         "projection": landsat.rio.crs,
         "unit": "mi",
-        "max": 5,
-        "height": 0.5,  
-    },
-    labels={"fontsize": 6},
-    text={"fontsize": 6} 
+        "max": 10
+    }
 )
+
 # Add compass
 north_arrow(ax, location="upper right", size=0.5,
             rotation={"crs": landsat.rio.crs, "reference": "center"})
@@ -183,16 +181,13 @@ from matplotlib_map_utils.core.scale_bar import scale_bar
 # Add scalebar
 scale_bar(
     ax,
-    location="upper left",
+    location="lower left",
     style="boxes",
     bar={
         "projection": landsat.rio.crs,
         "unit": "mi",
-        "max": 5,
-        "height": 0.5,  
+        "max": 10,
     },
-    labels={"fontsize": 6},
-    text={"fontsize": 6}
 )
 # Add North Arrow / Compass
 north_arrow(
