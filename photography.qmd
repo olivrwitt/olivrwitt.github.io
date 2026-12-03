@@ -17,8 +17,3 @@ toc: true
 ![WashU Cross Country](photography/wuxc.JPG){width=700}
 
 ![Traffic on the Embarcadero, San Francisco](photography/embarcadero.JPG){width=700}
-
-
-
-<!-- NOTE: this works best with horizontal photos, vertical ones don't fit on whole page (can prob change sizing later)
-ALSO - see if i can add subcategories -->

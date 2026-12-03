@@ -43,6 +43,7 @@ These datasets were downloaded from the County of Los Angeles Enterprise GIS off
 
 # Technical Approach
 ## Load all necessary libraries
+We need `numpy` and `pandas` for data wrangling and analysis, `geopandas` to work with spatial data, `xarray` for the landsat satellite raster data, and `matplot.pyplot` for plotting.
 ```{python}
 import os
 os.environ["PROJ_DATA"] = "/Applications/anaconda3/envs/eds220-env/share/proj"
@@ -67,18 +68,18 @@ landsat = xr.open_dataset("data/landsat8-2025-02-23-palisades-eaton.nc")
 ```
 
 ## Data cleaning and wrangling
-First, we need to restore geographic information to the landsat/satellite data so that we can correctly plot the fire perimeters on top of it.
+First, we need to restore geographic information to the landsat/satellite data so that we can correctly plot the fire perimeters on top of it.  To do this, we use `landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)`, since the spatial information is stored in the `spatial_ref.crs_wkt` attribute of `landsat`.
 ```{python}
 # restore geo info to landsat
 landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)
 ```
 
-Remove NA values
+Next we need to remove NA values before we are able to plot.
 ```{python}
 landsat = landsat.fillna(0)
 ```
 
-
+## True color image
 Plot true color image (red = red, green = green, blue = blue)using `plot.imshow`.  We use `robust=TRUE` so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max.  Otherwise, the image would appear completely washed out.  We also use `matplotlib_map_utils` to add a compass and scalebar to the map.
 ```{python}
 import warnings
@@ -101,15 +102,19 @@ ax.annotate("Data Source: Satellite imagery from Landsat/Microsoft Planetary Com
             ha='right', va='top', fontsize=6, color='black')
 
 scale_bar(ax, location="lower left", style="boxes",
-          bar={"projection": landsat.rio.crs, "unit": "km"})
-north_arrow(ax, location="upper right",
+          bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 0.5, },
+    labels={"fontsize": 6},
+    text={"fontsize": 6}, )
+north_arrow(ax, location="upper right", scale=0.5,
             rotation={"crs": landsat.rio.crs, "reference": "center"})
 
 fig.savefig("test_map.png", dpi=150, bbox_inches="tight")
 plt.show()
 ```
 
+While this image looks nice, the burn scars do not stand out well against dry and brown hillsides.  Therefore, we will use a false color image to create better contrast.
 
+## False color image
 Plot false color image using a falsecolor dataarray created from the initial satellite data (SWIR = red, NIR = green, red = blue).  We then plot the fire perimeter outlines on top of this image, making sure to also include a title and data legend, as well as a compass for ease of interpretation.
 ```{python}
 eaton = eaton.to_crs("EPSG:32611")
@@ -164,14 +169,17 @@ from matplotlib_map_utils.core.north_arrow import north_arrow
 from matplotlib_map_utils.core.scale_bar import scale_bar
 scale_bar(
     ax = ax, 
-    location="lower left", 
+    location="lower left",
     style="boxes", 
-    bar={"projection": landsat.rio.crs, "unit": "km"}
+    bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 0.5, },
+    labels={"fontsize": 6},
+    text={"fontsize": 6}, 
 )
 # Add North Arrow / Compass
 north_arrow(
     ax, 
     location="upper right", 
+    scale=0.5,
     rotation={"crs": landsat.rio.crs, "reference": "center"}
 )
 

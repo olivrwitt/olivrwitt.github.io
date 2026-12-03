@@ -1,5 +1,5 @@
 ---
-title: "A boon for wildlife?  Using citizen science data to assess the ecological impacts of the creation of one of San Francisco's newest parks, Sunset Dunes"
+title: "Sunset Dunes iNaturalist Analysis"
 author: 
     - name: Oliver Witt
       url: olivrwitt.github.io
