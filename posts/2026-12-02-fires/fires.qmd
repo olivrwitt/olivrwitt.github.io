@@ -87,27 +87,41 @@ from matplotlib_map_utils.core.north_arrow import north_arrow
 from matplotlib_map_utils.core.scale_bar import scale_bar
 
 warnings.filterwarnings("ignore", message="A value for degrees was supplied")
-
+# Create truecolor dataarray to plot
 truecolor = landsat[['red', 'green', 'blue']].to_dataarray()
-
+# Plot landsat
 fig, ax = plt.subplots(figsize=(10, 8))
 truecolor.plot.imshow(ax=ax, robust=True, rgb="variable")
 ax.set_aspect("equal")
 ax.axis("off")
-
+# Title
 ax.set_title('True Color Imagery Displaying Los Angeles\nAfter the 2025 Eaton and Palisades Fires',
              fontsize=14, fontweight='bold')
+# Caption
 ax.annotate("Data Source: Satellite imagery from Landsat/Microsoft Planetary Computer",
             xy=(1, -0.03), xycoords='axes fraction',
             ha='right', va='top', fontsize=6, color='black')
 
-scale_bar(ax, location="lower left", style="boxes",
-          bar={"projection": landsat.rio.crs, "unit": "mi"}
-           )
+# Add scalebar
+scale_bar(
+    ax,
+    location="upper left",
+    style="boxes",
+    bar={
+        "projection": landsat.rio.crs,
+        "unit": "mi",
+        "max": 5,
+        "height": 0.5,  
+    },
+    labels={"fontsize": 6},
+    text={"fontsize": 6} 
+)
+# Add compass
 north_arrow(ax, location="upper right", size=0.5,
             rotation={"crs": landsat.rio.crs, "reference": "center"})
-
+# Save
 fig.savefig("test_map.png", dpi=150, bbox_inches="tight")
+# Display
 plt.show()
 ```
 
@@ -166,11 +180,19 @@ ax.text(0.66, 0.05, 'False Color Correlations:\nRed: SWIR (Short Wave Infrared)\
 
 from matplotlib_map_utils.core.north_arrow import north_arrow
 from matplotlib_map_utils.core.scale_bar import scale_bar
+# Add scalebar
 scale_bar(
-    ax = ax, 
-    location="lower left",
-    style="boxes", 
-    bar={"projection": landsat.rio.crs, "unit": "mi"} 
+    ax,
+    location="upper left",
+    style="boxes",
+    bar={
+        "projection": landsat.rio.crs,
+        "unit": "mi",
+        "max": 5,
+        "height": 0.5,  
+    },
+    labels={"fontsize": 6},
+    text={"fontsize": 6}
 )
 # Add North Arrow / Compass
 north_arrow(

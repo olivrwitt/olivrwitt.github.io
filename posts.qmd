@@ -1,6 +1,6 @@
 ---
 title: "My Blog"
-description: "Research updates, side projects, and other stuff"
+description: "Research updates, side projects, and class projects"
 listing:
     contents: posts
     type: grid #options are default, grid, table
