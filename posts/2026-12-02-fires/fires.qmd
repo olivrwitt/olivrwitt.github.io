@@ -14,7 +14,7 @@ execute:
   warning: false
   message: false
 ---
-### [Github repository for this project](https://github.com/olivrwitt/olivrwitt.github.io/tree/main/posts/2026-12-02-fires)
+##### [Github repository for this project](https://github.com/olivrwitt/olivrwitt.github.io/tree/main/posts/2026-12-02-fires)
 
 # Background - Satellite Imagery
 Satellite imagery is an increasingly important tool for environmental monitoring and analysis.  As satellites become more powerful and numerous, the data that they produce can be enormously valuable for a variety of environmental problems and questions.
@@ -102,9 +102,8 @@ ax.annotate("Data Source: Satellite imagery from Landsat/Microsoft Planetary Com
             ha='right', va='top', fontsize=6, color='black')
 
 scale_bar(ax, location="lower left", style="boxes",
-          bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 1, },
-    labels={"fontsize": 6},
-    text={"fontsize": 6}, )
+          bar={"projection": landsat.rio.crs, "unit": "mi"}
+           )
 north_arrow(ax, location="upper right", size=0.5,
             rotation={"crs": landsat.rio.crs, "reference": "center"})
 
@@ -171,9 +170,7 @@ scale_bar(
     ax = ax, 
     location="lower left",
     style="boxes", 
-    bar={"projection": landsat.rio.crs, "unit": "mi", "max": 5, "height": 1, },
-    labels={"fontsize": 6},
-    text={"fontsize": 6}, 
+    bar={"projection": landsat.rio.crs, "unit": "mi"} 
 )
 # Add North Arrow / Compass
 north_arrow(
