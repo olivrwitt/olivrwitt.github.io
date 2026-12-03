@@ -80,12 +80,10 @@ landsat = landsat.fillna(0)
 ```
 
 ## True color image
-Plot true color image (red = red, green = green, blue = blue)using `plot.imshow`.  We use `robust=TRUE` so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max.  Otherwise, the image would appear completely washed out.  We also use `matplotlib_map_utils` to add a compass and scalebar to the map.
+Plot true color image (red = red, green = green, blue = blue)using `plot.imshow`.  We use `robust=TRUE` so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max.  Otherwise, the image would appear completely washed out.  We also use `matplotlib_map_utils` to add a compass to the map.
 ```{python}
 import warnings
 from matplotlib_map_utils.core.north_arrow import north_arrow
-from matplotlib_map_utils.core.scale_bar import scale_bar
-
 warnings.filterwarnings("ignore", message="A value for degrees was supplied")
 # Create truecolor dataarray to plot
 truecolor = landsat[['red', 'green', 'blue']].to_dataarray()
@@ -101,19 +99,6 @@ ax.set_title('True Color Imagery Displaying Los Angeles\nAfter the 2025 Eaton an
 ax.annotate("Data Source: Satellite imagery from Landsat/Microsoft Planetary Computer",
             xy=(1, -0.03), xycoords='axes fraction',
             ha='right', va='top', fontsize=6, color='black')
-
-# Add scalebar
-scale_bar(
-    ax,
-    location="lower left",
-    style="boxes",
-    bar={
-        "projection": landsat.rio.crs,
-        "unit": "mi",
-        "max": 10
-    }
-)
-
 # Add compass
 north_arrow(ax, location="upper right", size=0.5,
             rotation={"crs": landsat.rio.crs, "reference": "center"})
@@ -177,18 +162,7 @@ ax.text(0.66, 0.05, 'False Color Correlations:\nRed: SWIR (Short Wave Infrared)\
         bbox=dict(facecolor='white', alpha=0.8, edgecolor='black'))
 
 from matplotlib_map_utils.core.north_arrow import north_arrow
-from matplotlib_map_utils.core.scale_bar import scale_bar
-# Add scalebar
-scale_bar(
-    ax,
-    location="lower left",
-    style="boxes",
-    bar={
-        "projection": landsat.rio.crs,
-        "unit": "mi",
-        "max": 10,
-    },
-)
+
 # Add North Arrow / Compass
 north_arrow(
     ax, 
