@@ -1,6 +1,6 @@
 ---
 title: "Eaton and Palisades Fires Analysis"
-description: ""
+description: "Assessing the impact of the 2025 Eaton and Palisades Fires through false color satellite imagery"
 author: 
     - name: Oliver Witt
       affiliation: Master of Environmental Data Science @ UCSB Bren School

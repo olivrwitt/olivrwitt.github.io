@@ -14,8 +14,8 @@ website:
         href: index.qmd
       - text: "About Me"
         href: about.qmd
-      - text: "Projects"
-        href: projects.qmd
+      #- text: "Projects"
+       # href: projects.qmd
       #- text: "Photography"
        # href: photography.qmd
       #- text: "Other Interests"
