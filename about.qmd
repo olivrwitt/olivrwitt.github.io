@@ -6,6 +6,13 @@ about:
     template: jolla
     image-shape: round
     image-width: 17em
+format:
+  html:
+    grid:
+      body-width: 450px
+      sidebar-width: 250px
+      margin-width: 250px
+      gutter-width: 1.5rem
 ---
 
 Welcome!  I'm an ecologist and aspiring data scientist interested in using advanced tools and technologies to address biodiversity and conservation issues.  
