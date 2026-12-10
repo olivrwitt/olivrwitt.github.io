@@ -35,39 +35,144 @@
     "text": "Lion\n\n\n\n\n\nThe Golden Gate Bridge at sunrise\n\n\n\n\n\nCape Raoul, Tasmania, Australia\n\n\n\n\n\nSunset at La Jolla Shores, San Diego\n\n\n\n\n\nHalf Dome, Yosemite\n\n\n\n\n\nWashU Cross Country\n\n\n\n\n\nTraffic on the Embarcadero, San Francisco"
   },
   {
+    "objectID": "posts/2026-12-02-fires/fires.html#the-fires",
+    "href": "posts/2026-12-02-fires/fires.html#the-fires",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "The Fires",
+    "text": "The Fires\nIn early January 2025, two destructive wildfires broke out in the Los Angeles area: the Eaton fire in Altadena and the Palisades fire in Pacific Palisades. These fires burned tens of thousands of acres of land, destroyed numerous homes and businesses, and claimed 31 lives1 2 3.\nAs Los Angeles looks towards recovery and future prevention, understanding the impacts of these fires becomes critical. Utilizing false color satellite imagery from the Landsat 8 satellite, I visualized the fire scars, and compared this imagery to a true color image to assess best methods of mapping fire impacts. I also looked at how certain Environmental Justice factors varied within the fire areas to better understand the disporportionate impacts of the fires."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#satellite-imagery",
+    "href": "posts/2026-12-02-fires/fires.html#satellite-imagery",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Satellite Imagery",
+    "text": "Satellite Imagery\nSatellite imagery is an increasingly important tool for environmental monitoring and analysis. As satellites become more powerful and numerous, the data that they produce can be enormously valuable for a variety of environmental problems and questions.\nWhile true color imagery (simple photographs) are useful, false color imagery enables a wider variety of questions to be answered with satellite data. True color imagery (as the name suggests) visualizes color bands as the correspinding colors (red appears red, blue appears blue, etc.). False color imagery, on the other hand, allows us to utilize non-visible wavelenghts by assigning colors to bands based on whatever best visualizes the question at hand (i.e. near-infrared becomes green, short-wave infrared becomes blue, etc.).4 A common false-color pattern used for visualizing wildfire impacts visualizes shortwave infrared as red, near infrared as green, and green light as blue. This helps newly burned land show up prominently."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#eji",
+    "href": "posts/2026-12-02-fires/fires.html#eji",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "EJI",
+    "text": "EJI\nThe Environmental Justice Index (EJI)5 is an tool developed by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR), which measures the impacts of various environmental factors on human health and equity. It ranks US census tracts based on a variety of social, environmental, and health factors. Different census tracts score differently within these factors, and this information can be beneficial in interpreting and predicting how natural disasters (such as fires) will disproportionately affect certain communities."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#satellite-data",
+    "href": "posts/2026-12-02-fires/fires.html#satellite-data",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Satellite Data",
+    "text": "Satellite Data\nThe landsat8-2025-02-23-palisades-eaton.nc data set is a simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite. This data is sourced from the Microsoft Planetary Computer data catalog6."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#fire-perimeters",
+    "href": "posts/2026-12-02-fires/fires.html#fire-perimeters",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Fire Perimeters",
+    "text": "Fire Perimeters\nThe Eaton and Palisades shapefiles contain the perimeters of the burned areas resulting from the corresponding fire. These datasets were downloaded from the official website of the County of Los Angeles Enterprise GIS.7 The original data came from CAL FIRE’s Historical Fire Perimeter Dataset.8"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#eji-data",
+    "href": "posts/2026-12-02-fires/fires.html#eji-data",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "EJI Data",
+    "text": "EJI Data\nThe EJI_2024_California folder within the data folder contains environmental justice data downloaded in geodatabase format from the Environmental Justice Index. The data used for this project ranks US census tracts based on a variety of environmental, social, and health factors.\nThis folder also contains a “data dictionary” that lists and explains each variable."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#workflow-overview",
+    "href": "posts/2026-12-02-fires/fires.html#workflow-overview",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Workflow Overview",
+    "text": "Workflow Overview\n\nImport the data (using geopandas for fire area shapefiles and xarray for satellite data)\nRestore geospatial information to the satellite data\nRemove NA values and resolve outliers\nPlot true color image\nPlot false color image (SWIR = red, NIR = green, red = blue)\nReproject vector data to overlay fire perimeters onto the false color image"
+  },
+  {
     "objectID": "posts/2026-12-02-fires/fires.html#load-all-necessary-libraries",
     "href": "posts/2026-12-02-fires/fires.html#load-all-necessary-libraries",
     "title": "Eaton and Palisades Fires Analysis",
     "section": "Load all necessary libraries",
-    "text": "Load all necessary libraries\nWe need numpy and pandas for data wrangling and analysis, geopandas to work with spatial data, xarray for the landsat satellite raster data, and matplot.pyplot for plotting.\n\n\nCode\nimport os\nos.environ[\"PROJ_DATA\"] = \"/Applications/anaconda3/envs/eds220-env/share/proj\"\nos.environ[\"PROJ_LIB\"] = \"/Applications/anaconda3/envs/eds220-env/share/proj\"\n# packages\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport geopandas as gpd\nimport xarray as xr"
+    "text": "Load all necessary libraries\nWe need numpy and pandas for data wrangling and analysis, geopandas to work with spatial data, xarray for the Landsat satellite raster data, and matplot.pyplot for plotting.\n\n\nCode\nimport os\n\n# Solve proj/conda environment mismatch to aid plotting in correct CRS later on\nos.environ[\"PROJ_DATA\"] = \"/Applications/anaconda3/envs/eds220-env/share/proj\"\nos.environ.pop(\"PROJ_LIB\", None)\n\n# Import libraries for data manipulation\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport xarray as xr\n# Import libraries for plotting\nimport warnings\nfrom matplotlib_map_utils.core.north_arrow import north_arrow\nimport matplotlib.pyplot as plt"
   },
   {
     "objectID": "posts/2026-12-02-fires/fires.html#load-the-data",
     "href": "posts/2026-12-02-fires/fires.html#load-the-data",
     "title": "Eaton and Palisades Fires Analysis",
     "section": "Load the data",
-    "text": "Load the data\nUsing geopandas (gpd) for the fire perimeter shapefiles, and xarray (xr) for the satellite raster data\n\n\nCode\n# data\nfp = os.path.join(\"data\", \"Eaton_Perimeter_20250121\", \"Eaton_Perimeter_20250121.shp\")\neaton = gpd.read_file(fp)\nfp = os.path.join(\"data\", \"Palisades_Perimieter_20250121\", \"Palisades_Perimieter_20250121.shp\")\npalisades = gpd.read_file(fp)\nlandsat = xr.open_dataset(\"data/landsat8-2025-02-23-palisades-eaton.nc\")"
+    "text": "Load the data\nUsing geopandas (gpd) for the fire perimeter shapefiles, and xarray (xr) for the satellite raster data:\n\n\nCode\n# Data\nfp = os.path.join(\"data\", \"Eaton_Perimeter_20250121\", \"Eaton_Perimeter_20250121.shp\")\neaton = gpd.read_file(fp)\nfp = os.path.join(\"data\", \"Palisades_Perimieter_20250121\", \"Palisades_Perimieter_20250121.shp\")\npalisades = gpd.read_file(fp)\nlandsat = xr.open_dataset(\"data/landsat8-2025-02-23-palisades-eaton.nc\")"
   },
   {
     "objectID": "posts/2026-12-02-fires/fires.html#data-cleaning-and-wrangling",
     "href": "posts/2026-12-02-fires/fires.html#data-cleaning-and-wrangling",
     "title": "Eaton and Palisades Fires Analysis",
     "section": "Data cleaning and wrangling",
-    "text": "Data cleaning and wrangling\nFirst, we need to restore geographic information to the landsat/satellite data so that we can correctly plot the fire perimeters on top of it. To do this, we use landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt), since the spatial information is stored in the spatial_ref.crs_wkt attribute of landsat.\n\n\nCode\n# restore geo info to landsat\nlandsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)\n\n\nNext we need to remove NA values before we are able to plot.\n\n\nCode\nlandsat = landsat.fillna(0)"
+    "text": "Data cleaning and wrangling\nFirst, we need to restore geographic information to the Landsat satellite data so that we can correctly plot the fire perimeters on top of it. The Landsat file’s spatial information is stored in the spatial_ref.crs_wkt attribute. To access the spatial information and give the data the correct CRS, we use:\n\n\nCode\n# restore geo info to Landsat\nlandsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)\n\n\nNext we need to remove NA values before we are able to plot.\n\n\nCode\nlandsat = landsat.fillna(0)"
   },
   {
     "objectID": "posts/2026-12-02-fires/fires.html#true-color-image",
     "href": "posts/2026-12-02-fires/fires.html#true-color-image",
     "title": "Eaton and Palisades Fires Analysis",
     "section": "True color image",
-    "text": "True color image\nPlot true color image (red = red, green = green, blue = blue)using plot.imshow. We use robust=TRUE so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max. Otherwise, the image would appear completely washed out. We also use matplotlib_map_utils to add a compass to the map.\n\n\nCode\nimport warnings\nfrom matplotlib_map_utils.core.north_arrow import north_arrow\nwarnings.filterwarnings(\"ignore\", message=\"A value for degrees was supplied\")\n# Create truecolor dataarray to plot\ntruecolor = landsat[['red', 'green', 'blue']].to_dataarray()\n# Plot landsat\nfig, ax = plt.subplots(figsize=(10, 8))\ntruecolor.plot.imshow(ax=ax, robust=True, rgb=\"variable\")\nax.set_aspect(\"equal\")\nax.axis(\"off\")\n# Title\nax.set_title('True Color Imagery Displaying Los Angeles\\nAfter the 2025 Eaton and Palisades Fires',\n             fontsize=14, fontweight='bold')\n# Caption\nax.annotate(\"Data Source: Satellite imagery from Landsat/Microsoft Planetary Computer\",\n            xy=(1, -0.03), xycoords='axes fraction',\n            ha='right', va='top', fontsize=6, color='black')\n# Add compass\nnorth_arrow(ax, location=\"upper right\", size=0.5,\n            rotation={\"crs\": landsat.rio.crs, \"reference\": \"center\"})\n# Save\nfig.savefig(\"test_map.png\", dpi=150, bbox_inches=\"tight\")\n# Display\nplt.show()\n\n\n\n\n\n\n\n\n\nWhile this image looks nice, the burn scars do not stand out well against dry and brown hillsides. Therefore, we will use a false color image to create better contrast."
+    "text": "True color image\nPlot true color image using plot.imshow and the following “true” band assignments:\nred = red\ngreen = green\nblue = blue\nTo avoid the image appearing completely washed out, we set robust=TRUE so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max. We also use matplotlib_map_utils to add a compass to the map.\n\n\nCode\nwarnings.filterwarnings(\"ignore\", message=\"A value for degrees was supplied\")\n# Create true color dataarray to plot\ntruecolor = landsat[['red', 'green', 'blue']].to_dataarray()\n# Plot Landsat\nfig, ax = plt.subplots(figsize=(10, 8))\ntruecolor.plot.imshow(ax=ax, robust=True, rgb=\"variable\")\nax.set_aspect(\"equal\")\nax.axis(\"off\")\n# Title\nax.set_title('True Color Imagery Displaying Los Angeles\\nAfter the 2025 Eaton and Palisades Fires',\n             fontsize=14, fontweight='bold')\n# Caption\nax.annotate(\"Data Source: Satellite imagery from Landsat/Microsoft Planetary Computer\",\n            xy=(1, -0.03), xycoords='axes fraction',\n            ha='right', va='top', fontsize=6, color='black')\n# Add compass\nnorth_arrow(ax, location=\"upper right\", size=0.5,\n            rotation={\"crs\": landsat.rio.crs, \"reference\": \"center\"})\n\n# Display\nplt.show()\n\n\n\n\n\n\n\n\n\nWhile this image looks nice, the burn scars do not stand out well against dry and brown hillsides. Therefore, we will utilize a false color image to create better contrast."
   },
   {
     "objectID": "posts/2026-12-02-fires/fires.html#false-color-image",
     "href": "posts/2026-12-02-fires/fires.html#false-color-image",
     "title": "Eaton and Palisades Fires Analysis",
     "section": "False color image",
-    "text": "False color image\nPlot false color image using a falsecolor dataarray created from the initial satellite data (SWIR = red, NIR = green, red = blue). We then plot the fire perimeter outlines on top of this image, making sure to also include a title and data legend, as well as a compass for ease of interpretation.\n\n\nCode\neaton = eaton.to_crs(\"EPSG:32611\")\npalisades = palisades.to_crs(\"EPSG:32611\")\n# Map the false color image with fire perimeters\nfig, ax = plt.subplots()\nax.axis('off')\nfalsecolor = landsat[['swir22', 'nir08', 'red']].to_dataarray()\nfalsecolor.plot.imshow(robust = True)\n# Add the fire outlines\neaton.plot(ax=ax, edgecolor = 'black', linewidth = 2, label = 'Eaton Fire Perimeter', facecolor = 'None')\npalisades.plot(ax=ax, edgecolor = 'black', linewidth = 2, label = 'Palisades Fire Perimeter', facecolor = 'None')\n\n# Set title with linebreak and bold text\nax.set_title('False Color Imagery Displaying the Fire Scars\\nFrom the 2025 Eaton and Palisades Fires', fontsize=14, fontweight='bold')\n\n# Add in-map labels to the fire scars\nminx, miny, maxx, maxy = eaton.total_bounds\nax.text(\n    (minx + maxx) / 2, maxy + 500,\n    'Eaton Fire (Jan 2025)',\n    ha='center', va='bottom',\n    fontsize=6, color='black', fontweight='bold', \n    bbox=dict(\n        facecolor='white',\n        alpha=0.8,\n        edgecolor='black',\n        boxstyle='round,pad=0.3'))\n\nminx, miny, maxx, maxy = palisades.total_bounds\nax.text((minx + maxx) / 2, maxy + 500,\n        'Palisades Fire (Jan 2025)',\n        ha='center', va='bottom',\n        fontsize=6, color='black', fontweight='bold',\n         bbox=dict(\n                facecolor='white',\n                alpha=0.8,\n                edgecolor='black',\n                boxstyle='round,pad=0.3'))\n\n# Add data attribution\nax.annotate(\"Data Source: Fire Perimeters from LA County EGIS & Cal Fire,\\nSatellite imagery from Landsat/Microsoft Planetary Computer\",\n            xy=(1, -0.03), xycoords='axes fraction',  # Bottom-right corner of the axes\n            ha='right', va='top', fontsize=6, color='black')\n\n# Add legend describing the false color imagery\nax.text(0.66, 0.05, 'False Color Correlations:\\nRed: SWIR (Short Wave Infrared)\\nGreen: NIR (Near-Infrared)\\nBlue: Red',\n        transform=ax.transAxes, fontsize=7, va='bottom',\n        bbox=dict(facecolor='white', alpha=0.8, edgecolor='black'))\n\nfrom matplotlib_map_utils.core.north_arrow import north_arrow\n\n# Add North Arrow / Compass\nnorth_arrow(\n    ax, \n    location=\"upper right\", \n    size=0.5,\n    rotation={\"crs\": landsat.rio.crs, \"reference\": \"center\"}\n)\n\nplt.show()"
+    "text": "False color image\nTo better visualize the burn scars left behind by the fires, we will generate and plot false color image using a false color dataarray created from the initial satellite data. This false color image will use the following band assignments:\nSWIR (Short-Wave Infrared) = red\nNIR (Near-Infrared) = green\nred = blue \nWe then plot the fire perimeter outlines on top of this image, making sure to also include a title and data legend, as well as a compass for ease of interpretation.\n\n\nCode\neaton = eaton.to_crs(\"EPSG:32611\")\npalisades = palisades.to_crs(\"EPSG:32611\")\n# Map the false color image with fire perimeters\nfig, ax = plt.subplots()\nax.axis('off')\nfalsecolor = landsat[['swir22', 'nir08', 'red']].to_dataarray()\nfalsecolor.plot.imshow(robust = True)\n# Add the fire outlines\neaton.plot(ax=ax, edgecolor = 'black', linewidth = 2, label = 'Eaton Fire Perimeter', facecolor = 'None')\npalisades.plot(ax=ax, edgecolor = 'black', linewidth = 2, label = 'Palisades Fire Perimeter', facecolor = 'None')\n\n# Set title with linebreak and bold text\nax.set_title('False Color Imagery Displaying the Fire Scars\\nFrom the 2025 Eaton and Palisades Fires', fontsize=14, fontweight='bold')\n\n# Add in-map labels to the fire scars\nminx, miny, maxx, maxy = eaton.total_bounds\nax.text(\n    (minx + maxx) / 2, maxy + 500,\n    'Eaton Fire (Jan 2025)',\n    ha='center', va='bottom',\n    fontsize=6, color='black', fontweight='bold', \n    bbox=dict(\n        facecolor='white',\n        alpha=0.8,\n        edgecolor='black',\n        boxstyle='round,pad=0.3'))\n\nminx, miny, maxx, maxy = palisades.total_bounds\nax.text((minx + maxx) / 2, maxy + 500,\n        'Palisades Fire (Jan 2025)',\n        ha='center', va='bottom',\n        fontsize=6, color='black', fontweight='bold',\n         bbox=dict(\n                facecolor='white',\n                alpha=0.8,\n                edgecolor='black',\n                boxstyle='round,pad=0.3'))\n\n# Add data attribution\nax.annotate(\"Data Source: Fire Perimeters from LA County EGIS & Cal Fire,\\nSatellite imagery from Landsat/Microsoft Planetary Computer\",\n            xy=(1, -0.03), xycoords='axes fraction',  # Bottom-right corner of the axes\n            ha='right', va='top', fontsize=6, color='black')\n\n# Add legend describing the false color imagery\nax.text(0.66, 0.05, 'False Color Correlations:\\nRed: SWIR (Short Wave Infrared)\\nGreen: NIR (Near-Infrared)\\nBlue: Red',\n        transform=ax.transAxes, fontsize=7, va='bottom',\n        bbox=dict(facecolor='white', alpha=0.8, edgecolor='black'))\n\nfrom matplotlib_map_utils.core.north_arrow import north_arrow\n\n# Add North Arrow / Compass\nnorth_arrow(\n    ax, \n    location=\"upper right\", \n    size=0.5,\n    rotation={\"crs\": landsat.rio.crs, \"reference\": \"center\"}\n)\n\nplt.show()"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#conclusions",
+    "href": "posts/2026-12-02-fires/fires.html#conclusions",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Conclusions",
+    "text": "Conclusions\nIn the false color map, burn scars show up as prominent red patches, while vegetated areas reflect green. Burn scars can be difficult to distinguish from dry/bare soil in a true color image. Since burned land preferentially reflects SWIR, false color imagery in which SWIR (Short Wave Infrared) band is visulized as red allows the burned patches show up prominently.\nGeographically, this map depicts Los Angeles county. The black section in the bottom left corner is the Pacific Ocean, bordering on Santa Monica directly below the Palisades Fire burn scar. The map is roughly centered on downtown Los Angeles.\nBased on this map, we can see the true enormous extent of the burn scars left by the Eaton and Palisades fires."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#workflow-overview-1",
+    "href": "posts/2026-12-02-fires/fires.html#workflow-overview-1",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Workflow overview",
+    "text": "Workflow overview\n\nLoad necessary packages and load the data\nClean the data (standardize CRS)\nSpatially join EJI data to the fire perimeter shapefiles\nChoose and visualize EJI variable of interest"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#load-all-necessary-libraries-1",
+    "href": "posts/2026-12-02-fires/fires.html#load-all-necessary-libraries-1",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Load all necessary libraries",
+    "text": "Load all necessary libraries\nWe will need many of the same libraries that were used for the satellite analysis. In addition, we will need pyproj (for coordinate transformations) and contextily (used to add a basemap to the visualization).\n\n\nCode\n# Set path to crs database/definitions\n# Added to solve problems that arose when plotting\nproj_dir = \"/Applications/anaconda3/envs/eds220-env/share/proj\"\nos.environ[\"PROJ_LIB\"] = proj_dir\nos.environ[\"PROJ_DATA\"] = proj_dir\nimport pyproj\npyproj.datadir.set_data_dir(proj_dir)\n\n# Import all other necessary libraries/packages\nimport contextily as ctx"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#load-and-clean-the-data",
+    "href": "posts/2026-12-02-fires/fires.html#load-and-clean-the-data",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Load and clean the data",
+    "text": "Load and clean the data\nBefore visualizing, we need to make sure that the EJI data and the fire perimeter shapefiles are in the same CRs (Coordinate Reference System).\n\n\nCode\n# Import eji data\ngdb_path = \"data/EJI_2024_California/EJI_2024_California.gdb\"\neji = gpd.read_file(gdb_path, layer=\"EJI_2024_California\")\n\n# Transform EJI CRS to match the fire shapefiles\neji = eji.to_crs(palisades.crs)"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#spatial-joins",
+    "href": "posts/2026-12-02-fires/fires.html#spatial-joins",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Spatial joins",
+    "text": "Spatial joins\nIn order to map EJI data in the fire areas, we must spatially join it to the fire perimeters via an inner join using the geopandas gpd.sjoin function.\n\n\nCode\n# Join fire shapefiles to the eji data\npalisades_tracts = gpd.sjoin(eji, palisades, how = \"inner\")\neaton_tracts = gpd.sjoin(eji, eaton, how = \"inner\")"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#visualization",
+    "href": "posts/2026-12-02-fires/fires.html#visualization",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Visualization",
+    "text": "Visualization\nWhile many EJI variables have the potential to impact how wildfires affect a community, several stand out. This includes: 1. Percentage of persons with income below 200% of the federal poverty level (or the percentile rank of this variable). Income can strongly influence peoples ability to evacuate, relocate, or repair damage. 2. Percentage of persons who are uninsured (i.e., have no health insurance). Lack of insurance can make building back from fire damage impossible. 3. Persons aged 65 and older. Elderly people often have more limited mobility and complicated health needs, making evacuation and/or relocation more difficult. 4. Percentage of civilian noninstitutionalized persons with a disability. People with serious disabilities often have more limited mobility and complicated health needs, making evacuation and/or relocation more difficult.\nFor this visualization, we will focus on the percentage of persons aged 65 and older (E_AGE65).\n\n\nCode\n# Set up plot\nfig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 12))\n\n# Variable of interest: percentage of persons aged 65 and older \neji_variable = \"E_AGE65\"\n\n# The EJI data uses -999 in place of NA, we need to replace this\nfor gdf in (palisades_tracts, eaton_tracts):\n    gdf[eji_variable] = gdf[eji_variable].replace(-999, np.nan)\n\n# Find common min/max for legend range\nvmin = min(palisades_tracts[eji_variable].min(), eaton_tracts[eji_variable].min())\nvmax = max(palisades_tracts[eji_variable].max(), eaton_tracts[eji_variable].max())\n\n# Plot Palisades census tracts\npalisades_tracts.plot(\n    column=eji_variable,\n    vmin=vmin, vmax=vmax,\n    legend=False,\n    ax=ax1,\n)\nax1.set_title('Census Tracts Intersecting the Palisades Fire Perimeter')\nax1.axis('off')\n\n# Plot Eaton census tracts\neaton_tracts.plot(\n    column=eji_variable,\n    vmin=vmin, vmax=vmax,\n    legend=False,\n    ax=ax2,\n)\nax2.set_title('Census Tracts Intersecting the Eaton Fire Perimeter')\nax2.axis('off')\n\n# Add basemap to axes\nctx.add_basemap(ax1, crs=palisades.crs, source=ctx.providers.Esri.WorldGrayCanvas)\nctx.add_basemap(ax2, crs=palisades.crs, source=ctx.providers.Esri.WorldGrayCanvas)\n\n# Add overall title\nfig.suptitle('Percentage of Persons Aged 65 or Older by\\nCensus Tract - Fire Areas Comparison', fontsize = 20)\n\n# Add shared colorbar at the bottom\nsm = plt.cm.ScalarMappable(norm=plt.Normalize(vmin=vmin, vmax=vmax))\ncbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02])  # [left, bottom, width, height]\ncbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')\ncbar.set_label('Percentage of Persons Aged 65 or Older')\n\n# Display the final plot\nplt.tight_layout()\nplt.show()"
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#conclusions-1",
+    "href": "posts/2026-12-02-fires/fires.html#conclusions-1",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Conclusions",
+    "text": "Conclusions\nThe percentage of people aged 65 or older varies significantly between census tracts within the fire areas.\nThe largest track intersecting the Eaton Fire perimeter displays an extremely low percentage of people aged 65 or older (less than 10%). This tract consists mainly of National Forest land, and therefore likely has few people living within it. These low numbers can skew statistics, so the number for that tract is not very informative. The urban areas to the south of this large purple tract display somewhat larger percentages of persons aged 65 or older (roughly 17.5% to 25%).\nLooking at the Palisades fire perimeter, it is evident that this fire impacted areas with a higher proportion of people aged 65 or older. Specifically, the large yellow tract on the left (the west side of the fire area, near Malibu) had the largest percentage of persons aged 65 or older (&gt;32.5%). This population likely experienced more loss of possessions, if not loss of life, as the older population was likely slow to evacuate. The rest of the Palisades fire perimeter displayed more middling percentages (but still higher than those in the Eaton Fire area) of the population aged 65 or older (25% - 30%)."
+  },
+  {
+    "objectID": "posts/2026-12-02-fires/fires.html#footnotes",
+    "href": "posts/2026-12-02-fires/fires.html#footnotes",
+    "title": "Eaton and Palisades Fires Analysis",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nCAL FIRE. “Eaton Fire.” Incident page. Last updated August 6, 2026. https://www.fire.ca.gov/incidents/2025/1/7/eaton-fire.↩︎\nCAL FIRE. “Palisades Fire.” Incident page. Last updated April 9, 2026. https://www.fire.ca.gov/incidents/2025/1/7/palisades-fire.↩︎\nStarr, Cindy, and Doug C. Morton. “Spread of the Palisades and Eaton Fires – January 2025.” NASA Scientific Visualization Studio, July 11, 2025. https://svs.gsfc.nasa.gov/5558/.↩︎\nNASA Earth Observatory. “Why Is That Forest Red and That Cloud Blue? How to Interpret a False-Color Satellite Image.” NASA Earth Observatory, March 14, 2014. Last updated December 8, 2025. https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/.↩︎\nAgency for Toxic Substances and Disease Registry, “Environmental Justice Index,” Place and Health: Geospatial Research, Analysis, and Services Program (GRASP), last reviewed December 2, 2024, https://www.atsdr.cdc.gov/place-health/php/eji/index.html.↩︎\nMicrosoft. “Landsat Collection 2 Level-2.” Dataset. Microsoft Planetary Computer. Accessed December 2, 2026. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2.↩︎\nLos Angeles County Enterprise GIS. “Palisades and Eaton Dissolved Fire Perimeters (2025).” Map layer, source CAL FIRE. LA County eGIS Hub. Accessed December 2, 2026. https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about.↩︎\nCalifornia_Historic_Fire_Perimeters (FeatureServer). n.d. ArcGIS REST Services Directory. Accessed December 9, 2026. https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer.↩︎"
   },
   {
     "objectID": "posts/2026-11-15-inat-bias/inat.html",
